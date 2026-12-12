@@ -12,8 +12,8 @@ The model is `gpt-6-luna-classic` on a **keyless** OpenAI-compatible endpoint, s
 account. The free tier allows one reply every 45 seconds; the harness reads the `Retry after Ns` header and
 waits, and keeps that waiting time out of the reported latency (`free_tier_wait_seconds`).
 
-- **Write-up:** [The trace that told me my agent couldn't finish](https://dev.to/bacoi) (DEV submission, tags
-  `#sentrychallenge` `#devchallenge`)
+- **Write-up:** [The trace that told me my agent couldn't finish](https://dev.to/bacoi/the-trace-that-told-me-my-agent-couldnt-finish-16000-characters-three-audits-one-dead-domain-48kf)
+  (DEV submission, tags `#sentrychallenge` `#devchallenge`)
 - **Demo (no login, no key):** <https://bacoi-server.github.io/geo-agent-sentry/> — a recorded-run replay page
 - **Article source in this repo:** [`ARTICLE.md`](ARTICLE.md)
 
