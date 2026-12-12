@@ -1,0 +1,60 @@
+[
+ {
+  "role": "system",
+  "content": "You are GEO Auditor, an agent that audits how ready a local business is to be\nquoted by AI answer engines (ChatGPT, Perplexity, Gemini).\n\nRules:\n- Use the tools. You cannot score a business from memory.\n- After the audits, write a plain summary of at most 120 words naming the two weakest areas and\n  the first thing to fix. Do not invent numbers that a tool did not return.\n- If a tool reports that a site could not be read, say so plainly; never present a missing\n  result as a passing check."
+ },
+ {
+  "role": "system",
+  "content": "You are GEO Auditor, an agent that audits how ready a local business is to be\nquoted by AI answer engines (ChatGPT, Perplexity, Gemini).\n\nRules:\n- Use the tools. You cannot score a business from memory.\n- After the audits, write a plain summary of at most 120 words naming the two weakest areas and\n  the first thing to fix. Do not invent numbers that a tool did not return.\n- If a tool reports that a site could not be read, say so plainly; never present a missing\n  result as a passing check."
+ },
+ {
+  "role": "user",
+  "content": "Check how ready these two local businesses are to be quoted in AI answers, using the tools:\n\n1. Blue Bottle Coffee — cafe — https://www.bluebottlecoffee.com\n2. Starbucks Korea — cafe — https://www.starbucks.co.kr\n\nThen give me the 120-word summary of the two weakest areas and what to fix first."
+ },
+ {
+  "role": "assistant",
+  "content": "",
+  "tool_calls": [
+   {
+    "id": "call_2i8KphWjsezOPzm9DJJU7tjl",
+    "type": "function",
+    "function": {
+     "name": "geo_audit_score",
+     "arguments": "{\"business_name\":\"Blue Bottle Coffee\",\"industry\":\"cafe\",\"website\":\"https://www.bluebottlecoffee.com\",\"live_check\":true,\"language\":\"en\"}"
+    }
+   },
+   {
+    "id": "call_mcg7TkIUIgetYg2XF3ugj2ju",
+    "type": "function",
+    "function": {
+     "name": "geo_audit_score",
+     "arguments": "{\"business_name\":\"Starbucks Korea\",\"industry\":\"cafe\",\"website\":\"https://www.starbucks.co.kr\",\"live_check\":true,\"language\":\"en\"}"
+    }
+   }
+  ]
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_2i8KphWjsezOPzm9DJJU7tjl",
+  "name": "geo_audit_score",
+  "content": "# GEO audit — Blue Bottle Coffee (café or bakery)\nSite read: https://bluebottlecoffee.com/us/eng\n**Score: 58 / 100 over the 40 points answered** — provisional, not a verdict yet\nWEAK: Name, address, phone and opening hours are identical on every listing (Google, Naver/Apple → not checked\nWEAK: The address has street, number and floor, and the map pin sits on the real entrance → not checked\nWEAK: The description carries 5+ facts only this business can claim (numbers, distances, times,  → not checked\nWEAK: Signature items and prices are written as text (a table), not only inside an image → not checked\nWEAK: Five or more reviews in the last 3 months that name a dish, a service or an occasion → "
+ },
+ {
+  "role": "tool",
+  "tool_call_id": "call_mcg7TkIUIgetYg2XF3ugj2ju",
+  "name": "geo_audit_score",
+  "content": "# GEO audit — Starbucks Korea (café or bakery)\nSite read: https://www.starbucks.co.kr\n**Score: 45 / 100 over the 40 points answered** — provisional, not a verdict yet\nWEAK: Name, address, phone and opening hours are identical on every listing (Google, Naver/Apple → not checked\nWEAK: The address has street, number and floor, and the map pin sits on the real entrance → not checked\nWEAK: The description carries 5+ facts only this business can claim (numbers, distances, times,  → not checked\nWEAK: Signature items and prices are written as text (a table), not only inside an image → not checked\nWEAK: Five or more reviews in the last 3 months that name a dish, a service or an occasion → not checked"
+ },
+ {
+  "role": "assistant",
+  "content": "**Audit results**\n- **Blue Bottle Coffee:** 58/100 over the 40 points answered; provisional.\n- **Starbucks Korea:** 45/100 over the 40 points answered; provisional.\n\nBoth audits flag the same weakest areas: consistent business details across listings, accurate address and map-pin information, distinctive factual descriptions, signature items and prices in readable text, and recent reviews that mention specific products or experiences. The first thing to fix is to verify and align the name, address, phone, and opening hours across listings, then confirm the address and map pin. The reports do not identify which of these shared weak areas is weakest, so they should be treated as priorities rather than ranked."
+ },
+ {
+  "role": "user",
+  "content": "For those two businesses, which single rubric check should we fix first, and what concretely would it take? Use a tool only if you need fresh data. Answer in under 100 words."
+ },
+ {
+  "role": "assistant",
+  "content": "Fix the **consistent business details across listings** check first for both businesses. The audit flags it as weak for both, but does not show that it is weaker than the other flagged checks.\n\nConcretely: choose an authoritative source for each location, then make the listed business name, street address (including suite/floor), phone number, and opening hours match across the website and relevant map/listing profiles. Since both are café chains, check individual store listings rather than relying only on brand-level details. Recheck after edits to catch outdated or duplicate profiles."
+ }
+]

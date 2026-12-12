@@ -1,0 +1,90 @@
+{
+  "run_id": "v1b-20261212-155614-7262",
+  "harness": "v1b",
+  "conversation_id": "geo-audit-382adf5056b8",
+  "turn": 1,
+  "started": "2026-12-12T06:56:18+00:00",
+  "status": "crashed",
+  "error": "RuntimeError: LLM HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations API key at https://enter.pollinations.ai",
+  "wall_seconds": 3.9,
+  "free_tier_wait_seconds": 0.0,
+  "active_seconds": 3.9,
+  "chat_calls": 3,
+  "steps_used": 2,
+  "prompt_tokens": 5325,
+  "completion_tokens": 231,
+  "total_tokens": 5556,
+  "tool_calls": 4,
+  "duplicate_tool_calls": 0,
+  "tool_errors": 0,
+  "unreadable_site_hits": 1,
+  "tool_seconds": 2.94,
+  "tool_result_chars": 10384,
+  "final_answer": "",
+  "per_step": [
+    {
+      "step": 1,
+      "assistant": null,
+      "tool_calls": [
+        {
+          "name": "geo_audit_score",
+          "arguments": "{\"business_name\":\"Blue Bottle Coffee\",\"industry\":\"cafe\",\"website\":\"https://www.bluebottlecoffee.com\",\"top_n\":3}"
+        },
+        {
+          "name": "geo_audit_score",
+          "arguments": "{\"business_name\":\"Starbucks Korea\",\"industry\":\"cafe\",\"website\":\"https://www.starbucks.co.kr\",\"city\":\"Seoul\",\"top_n\":3}"
+        },
+        {
+          "name": "geo_audit_score",
+          "arguments": "{\"business_name\":\"이오대게 하저점 (Io Daege Hajeo)\",\"industry\":\"restaurant\",\"website\":\"https://iodaege.co.kr\",\"city\":\"Yeongdeok\",\"top_n\":3,\"language\":\"ko\"}"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1965,
+        "completion_tokens": 167,
+        "total_tokens": 2132,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1962,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    },
+    {
+      "step": 2,
+      "assistant": null,
+      "tool_calls": [
+        {
+          "name": "generate_geo_files",
+          "arguments": "{\"business_name\":\"이오대게 하저점 (Io Daege Hajeo)\",\"industry\":\"restaurant\",\"website\":\"https://iodaege.co.kr\",\"city\":\"Yeongdeok\",\"country\":\"KR\",\"language\":\"ko\"}"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3360,
+        "completion_tokens": 64,
+        "total_tokens": 3424,
+        "prompt_tokens_details": {
+          "cached_tokens": 1962,
+          "cache_write_tokens": 1395,
+          "audio_tokens": 0,
+          "image_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    }
+  ],
+  "model": "openai",
+  "llm_url": "https://text.pollinations.ai/openai"
+}

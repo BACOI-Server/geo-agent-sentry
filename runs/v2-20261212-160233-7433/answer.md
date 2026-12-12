@@ -1,0 +1,3 @@
+Fix the **consistent business details across listings** check first for both businesses. The audit flags it as weak for both, but does not show that it is weaker than the other flagged checks.
+
+Concretely: choose an authoritative source for each location, then make the listed business name, street address (including suite/floor), phone number, and opening hours match across the website and relevant map/listing profiles. Since both are café chains, check individual store listings rather than relying only on brand-level details. Recheck after edits to catch outdated or duplicate profiles.

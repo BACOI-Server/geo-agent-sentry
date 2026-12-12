@@ -1,0 +1,8 @@
+Check how ready these three local businesses are to be quoted in AI answers, using the tools:
+
+1. Blue Bottle Coffee — cafe — https://www.bluebottlecoffee.com
+2. Starbucks Korea — cafe — https://www.starbucks.co.kr
+3. 이오대게 하저점 (Io Daege Hajeo) — restaurant — https://iodaege.co.kr
+
+For the weakest of the three, also produce the Schema.org JSON-LD and llms.txt with generate_geo_files.
+Then give me the 120-word summary of the two weakest areas and what to fix first.

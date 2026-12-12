@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+sentry_dsn.txt
+.env

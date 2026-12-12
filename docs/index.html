@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO Auditor — sentry agent tracing challenge, recorded runs</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+         max-width: 900px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: .3rem; }
+  h2 { margin-top: 2.2rem; font-size: 1.2rem; }
+  .sub { opacity: .7; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+  th, td { border-bottom: 1px solid #8884; padding: .45rem .6rem; text-align: right; }
+  th { text-align: left; font-weight: 500; opacity: .8; }
+  td:first-of-type, th:first-of-type { text-align: left; }
+  img { max-width: 100%; border: 1px solid #8884; border-radius: 6px; margin: .4rem 0 1.2rem; }
+  code { background: #8882; padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+  .note { border-left: 3px solid #6b6; padding: .2rem 0 .2rem .9rem; opacity: .85; }
+</style>
+</head>
+<body>
+<h1>GEO Auditor — the same task, before and after the traces</h1>
+<p class="sub">Recorded runs of an agent over the open-source <code>zerolabel-geo-mcp</code> tools, traced with
+Sentry Agent Tracing. Model: <code>gpt-6-luna-classic</code> on a keyless free endpoint — cost $0.</p>
+
+<h2>The three runs</h2>
+<table>
+<tr><th></th><td><b>v1</b> raw</td><td><b>v1b</b> truncate</td><td><b>v2</b> fixed</td></tr>
+<tr><th>Finished the task</th><td>❌ 413</td><td>❌ 413</td><td>✅</td></tr>
+<tr><th>Model calls</th><td>2</td><td>3</td><td>3</td></tr>
+<tr><th>Tool calls</th><td>3</td><td>4</td><td>4</td></tr>
+<tr><th>Tokens spent</th><td>2,132</td><td>5,556</td><td><b>6,114</b></td></tr>
+<tr><th>Prompt tokens (in / out)</th><td>1,965 / 167</td><td>5,325 / 231</td><td><b>4,989 / 1,125</b></td></tr>
+<tr><th>Wall time</th><td>4.28s</td><td>3.9s</td><td>13.0s</td></tr>
+<tr><th>Tool time inside the run</th><td>3.77s</td><td>2.94s</td><td>3.71s</td></tr>
+</table>
+<p class="note">Both failing runs died with <code>LLM HTTP 413 PAYLOAD_TOO_LARGE</code>: 16,000-character prompt cap,
+9,351 of which were the three MCP tool schemas before the first token. v2 cuts the schemas to 4,736 characters,
+digests each tool result to ~700 (full text stays on the span) and caches identical tool calls.</p>
+
+<h2>What the fixed run did</h2>
+<p>Three AI-search audits (Blue Bottle Coffee 58/100, Starbucks Korea 45/100 over the 40 points answered), a
+Schema.org + <code>llms.txt</code> draft for the third business, and a note that its domain did not resolve — the
+agent was told, by the tool digest, <i>not</i> to retry a dead URL.</p>
+
+<h2>Sentry screenshots (project <code>bacoi-server/python</code>, environment <code>final</code>)</h2>
+<img src="assets/trace_agent_activity.png" alt="Agent activity: 6.1K tokens, 13.00s, 20 spans">
+<img src="assets/conversation_transcript.png" alt="Conversation transcript with tool rows">
+<img src="assets/trace_waterfall.png" alt="Waterfall with nested http.client spans">
+<img src="assets/trace_v1b_crashed.png" alt="Crashed v1b trace ending in the 413 error">
+<img src="assets/issue_413.png" alt="The 413 issue with stack trace">
+
+<h2>Follow-up in the same conversation</h2>
+<p>The broken follow-up (harness had no history) made a tool call with
+<code>{"business_name": "The user hasn't provided the name of either business."}</code>: 3 model calls,
+3,260 tokens, 2 errors. With history persisted: <b>1 model call, 0 tool calls,
+1,893 tokens</b>, and a correct answer.</p>
+
+<h2>Reproduce it</h2>
+<pre><code>python geo_agent.py --harness v1 --task tasks/three_audits.txt   # 413, no answer
+python geo_agent.py --harness v2 --task tasks/three_audits.txt   # finishes in ~13s</code></pre>
+<p>Needs <code>sentry-sdk&gt;=3.1</code>, <code>httpx</code>, and the MCP server from PyPI
+(<code>pip install zerolabel-geo-mcp</code>). Set <code>SENTRY_DSN</code> to your own project to see the same
+spans in your Sentry.</p>
+</body>
+</html>

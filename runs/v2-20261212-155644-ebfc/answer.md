@@ -1,0 +1,1 @@
+I can’t identify the two businesses or their rubric results from this conversation. The available audit returned **SITE_UNREADABLE** and scored no checks, so I can’t reliably choose a first fix. Send the two business names and their audit results (or websites) and I can compare them.

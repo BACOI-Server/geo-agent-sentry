@@ -1,0 +1,6 @@
+Check how ready these two local businesses are to be quoted in AI answers, using the tools:
+
+1. Blue Bottle Coffee — cafe — https://www.bluebottlecoffee.com
+2. Starbucks Korea — cafe — https://www.starbucks.co.kr
+
+Then give me the 120-word summary of the two weakest areas and what to fix first.
